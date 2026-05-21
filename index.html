@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="朱峰 - Android 系统开发工程师个人求职主页">
+  <title>朱峰 | Android 系统开发工程师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #081015;
+      --surface: #0f1a21;
+      --surface-2: #14242d;
+      --line: rgba(196, 215, 218, 0.16);
+      --text: #edf6f4;
+      --muted: #9db0b4;
+      --accent: #4fd1b6;
+      --accent-2: #f4c96b;
+      --danger: #ff7a66;
+      --blue: #6cb7ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(79, 209, 182, 0.16), transparent 26rem),
+        radial-gradient(circle at 86% 6%, rgba(108, 183, 255, 0.12), transparent 24rem),
+        linear-gradient(135deg, #081015 0%, #0d151a 50%, #101d20 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 16, 21, 0.84);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 168px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: #05100f;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 30px rgba(79, 209, 182, 0.28);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab,
+    .mobile-tab {
+      border: 1px solid transparent;
+      color: var(--muted);
+      background: transparent;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-tab:hover,
+    .mobile-tab:hover,
+    .nav-tab.active,
+    .mobile-tab.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+    }
+
+    .nav-tab.active {
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #06100f;
+      background: var(--accent);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 10px 16px 16px;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .page {
+      display: none;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 80px;
+      animation: pageIn 360ms cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 28px;
+      align-items: stretch;
+      min-height: calc(100vh - 180px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      background: rgba(79, 209, 182, 0.1);
+      border: 1px solid rgba(79, 209, 182, 0.26);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(2.35rem, 7vw, 5.4rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 3vw, 2.45rem);
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: #c4d7da;
+      font-size: clamp(1rem, 1.5vw, 1.16rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 46px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(79, 209, 182, 0.42);
+    }
+
+    .btn.primary {
+      color: #06100f;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #b4efd9);
+    }
+
+    .signal-panel,
+    .panel,
+    .project-card,
+    .honor-card,
+    .timeline-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+      box-shadow: var(--shadow);
+    }
+
+    .signal-panel {
+      padding: 22px;
+      align-self: center;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: rgba(8, 16, 21, 0.55);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.62rem;
+      color: var(--accent-2);
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .quick-modules {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .module-card {
+      min-height: 136px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.045);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 209, 182, 0.42);
+      background: rgba(79, 209, 182, 0.08);
+    }
+
+    .module-card i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .module-card strong {
+      margin-top: 24px;
+      display: block;
+    }
+
+    .module-card span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      max-width: 680px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 7px 9px;
+      color: #cfe5e2;
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.86rem;
+    }
+
+    .skill-tree {
+      display: grid;
+      gap: 16px;
+    }
+
+    .skill-branch {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 16px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .branch-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    .branch-title i {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      color: #06100f;
+      background: var(--accent);
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 12px 0 10px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      padding: 22px;
+      min-height: 100%;
+    }
+
+    .project-card .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: #06100f;
+      background: var(--accent-2);
+      margin-bottom: 16px;
+    }
+
+    .project-card ul,
+    .timeline-item ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .review-strip {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .review-strip div {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(8, 16, 21, 0.48);
+    }
+
+    .review-strip strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .honor-card {
+      padding: 18px;
+    }
+
+    .honor-card i {
+      color: var(--accent-2);
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 18px;
+    }
+
+    .time {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: rgba(8, 16, 21, 0.65);
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .nav-tabs {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
+
+      .contact-link {
+        padding: 10px 12px;
+      }
+
+      .hero,
+      .grid-2,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-modules,
+      .honor-grid,
+      .grid-3,
+      .review-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .brand {
+        min-width: auto;
+      }
+
+      .brand span {
+        display: none;
+      }
+
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding: 36px 0 64px;
+      }
+
+      .metric-grid,
+      .quick-modules,
+      .honor-grid,
+      .grid-3,
+      .review-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .footer-inner {
+        display: block;
+      }
+
+      .skill-branch,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-tab {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#home" data-page-link="home" aria-label="回到主页">
+        <span class="brand-mark">ZF</span>
+        <span>
+          <strong>朱峰</strong>
+          <span>Android System Engineer</span>
+        </span>
+      </a>
+      <div class="nav-tabs" role="tablist" aria-label="页面模块">
+        <button class="nav-tab active" type="button" data-page-link="home">主页</button>
+        <button class="nav-tab" type="button" data-page-link="intent">求职意向</button>
+        <button class="nav-tab" type="button" data-page-link="skills">技能树</button>
+        <button class="nav-tab" type="button" data-page-link="projects">项目经验</button>
+        <button class="nav-tab" type="button" data-page-link="honors">荣誉履历</button>
+      </div>
+      <a class="contact-link" href="resume.pdf" aria-label="打开简历 PDF">
+        <i class="fa-solid fa-file-lines"></i>
+        简历 PDF
+      </a>
+    </nav>
+    <div class="mobile-menu" aria-label="移动端页面模块">
+      <button class="mobile-tab active" type="button" data-page-link="home">主页</button>
+      <button class="mobile-tab" type="button" data-page-link="intent">意向</button>
+      <button class="mobile-tab" type="button" data-page-link="skills">技能</button>
+      <button class="mobile-tab" type="button" data-page-link="projects">项目</button>
+      <button class="mobile-tab" type="button" data-page-link="honors">荣誉</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="fa-solid fa-microchip"></i> Android 系统开发 / 逆向分析 / Agent 工具链</span>
+          <h1 id="home-title">朱峰</h1>
+          <p class="lead">现从事 OPPO 视频 App 核心性能优化，关注滑动切换、点击响应、播放流畅度、帧率稳定性与用户反馈闭环。擅长用 Systrace、Perfetto、Mtrace、Frida 将现象拆成可验证的系统链路问题。</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-page-link="projects"><i class="fa-solid fa-diagram-project"></i> 查看项目经验</button>
+            <button class="btn" type="button" data-page-link="skills"><i class="fa-solid fa-code-branch"></i> 技能树</button>
+            <button class="btn" type="button" data-page-link="intent"><i class="fa-solid fa-location-arrow"></i> 求职方向</button>
+          </div>
+        </div>
+
+        <aside class="signal-panel" aria-label="候选人关键信号">
+          <h2>核心信号</h2>
+          <p>从用户体感、Trace 证据、逆向验证到优化落地，习惯用数据闭环系统问题。</p>
+          <div class="metric-grid">
+            <div class="metric">
+              <strong>97%</strong>
+              <span>用户反馈类问题闭环率</span>
+            </div>
+            <div class="metric">
+              <strong>4+</strong>
+              <span>性能与逆向分析工具链</span>
+            </div>
+            <div class="metric">
+              <strong>5ms</strong>
+              <span>Linux 项目共享内存读写延迟</span>
+            </div>
+            <div class="metric">
+              <strong>100ms</strong>
+              <span>Web 数据动态更新延迟</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="quick-modules" aria-label="主页快捷模块">
+        <article class="module-card" data-page-link="intent">
+          <i class="fa-solid fa-bullseye"></i>
+          <strong>求职意向</strong>
+          <span>Android Framework、Linux 系统、性能优化、逆向工程</span>
+        </article>
+        <article class="module-card" data-page-link="skills">
+          <i class="fa-solid fa-sitemap"></i>
+          <strong>技能树</strong>
+          <span>系统链路分析、IPC、C/C++、自动化数据看护</span>
+        </article>
+        <article class="module-card" data-page-link="projects">
+          <i class="fa-solid fa-rocket"></i>
+          <strong>项目经验</strong>
+          <span>视频核心性能优化与 Linux 烟雾报警系统</span>
+        </article>
+        <article class="module-card" data-page-link="honors">
+          <i class="fa-solid fa-award"></i>
+          <strong>荣誉履历</strong>
+          <span>教育经历、关键成果、阶段规划与可补充奖项</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="intent" aria-labelledby="intent-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-compass"></i> Career Direction</span>
+          <h2 id="intent-title">求职意向</h2>
+        </div>
+        <p>目标岗位聚焦系统底层、性能品质和工具链建设，适合需要跨应用、Framework、系统资源层定位问题的团队。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <h3>目标岗位</h3>
+          <p>Android 系统开发工程师、Android Framework 工程师、逆向分析工程师、Agent 开发工程师。</p>
+          <div class="tag-list">
+            <span class="tag"><i class="fa-brands fa-android"></i> Android Framework</span>
+            <span class="tag"><i class="fa-solid fa-gauge-high"></i> 性能优化</span>
+            <span class="tag"><i class="fa-solid fa-user-secret"></i> Frida 逆向</span>
+            <span class="tag"><i class="fa-solid fa-robot"></i> 自动化工具</span>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>匹配优势</h3>
+          <p>已有视频 App 核心场景性能优化、第三方 APK 逆向 Hook、用户反馈闭环和跨机型指标看护经验，同时具备 Linux C/C++、进程通信、线程同步、Socket 与共享内存实践。</p>
+          <div class="tag-list">
+            <span class="tag">Systrace</span>
+            <span class="tag">Perfetto</span>
+            <span class="tag">Mtrace</span>
+            <span class="tag">System V IPC</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <article class="panel">
+          <h3><i class="fa-solid fa-layer-group"></i> 深入方向</h3>
+          <p>AMS、WMS、PMS、ActivityThread、Input、SurfaceFlinger、Choreographer、Binder、Handler、Looper。</p>
+        </article>
+        <article class="panel">
+          <h3><i class="fa-solid fa-memory"></i> 系统能力</h3>
+          <p>进程调度、CFS、线程优先级、cpuset、uclamp、内存回收、OOM、IO 调度与系统调用。</p>
+        </article>
+        <article class="panel">
+          <h3><i class="fa-solid fa-battery-three-quarters"></i> 品质体系</h3>
+          <p>启动时延、点击响应、FPS、丢帧、温度、电流、内存、CPU、异常率的自动化回归看护。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-code"></i> Skill Tree</span>
+          <h2 id="skills-title">技能树</h2>
+        </div>
+        <p>技能树按真实工作链路组织：先观测，再定位，再验证，最后形成可复用的工具和看护指标。</p>
+      </div>
+
+      <div class="skill-tree">
+        <article class="skill-branch">
+          <div class="branch-title"><i class="fa-solid fa-mobile-screen"></i> Android 性能</div>
+          <div>
+            <p>滑动切换、点击响应、播放流畅度、帧率稳定性；关注主线程阻塞、RenderThread、Binder、IO、锁等待与函数 running 耗时。</p>
+            <div class="bar"><span style="width: 88%;"></span></div>
+            <div class="tag-list"><span class="tag">Systrace</span><span class="tag">Perfetto</span><span class="tag">Mtrace</span><span class="tag">FPS</span></div>
+          </div>
+        </article>
+        <article class="skill-branch">
+          <div class="branch-title"><i class="fa-solid fa-magnifying-glass-chart"></i> 逆向分析</div>
+          <div>
+            <p>无源码场景下使用 Frida Hook 与 APK 逆向，关联 trace 时间点、关键函数调用和策略判断，定位第三方应用兼容问题。</p>
+            <div class="bar"><span style="width: 82%;"></span></div>
+            <div class="tag-list"><span class="tag">Frida</span><span class="tag">Hook</span><span class="tag">APK 分析</span><span class="tag">兼容性闭环</span></div>
+          </div>
+        </article>
+        <article class="skill-branch">
+          <div class="branch-title"><i class="fa-brands fa-linux"></i> Linux C/C++</div>
+          <div>
+            <p>传感器采集、共享内存、信号量、CGI、Socket 通信；重视进程通信、同步机制和长链路时延。</p>
+            <div class="bar"><span style="width: 78%;"></span></div>
+            <div class="tag-list"><span class="tag">C/C++</span><span class="tag">Shared Memory</span><span class="tag">Semaphore</span><span class="tag">Socket</span></div>
+          </div>
+        </article>
+        <article class="skill-branch">
+          <div class="branch-title"><i class="fa-solid fa-database"></i> 数据看护</div>
+          <div>
+            <p>跨芯片厂商、跨机型编写自动化测试脚本，对比 FPS、时延、温度等指标，建设性能指标数据库和周监控解析工具。</p>
+            <div class="bar"><span style="width: 80%;"></span></div>
+            <div class="tag-list"><span class="tag">自动化脚本</span><span class="tag">Cursor</span><span class="tag">指标库</span><span class="tag">大数据解析</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-diagram-project"></i> Project Experience</span>
+          <h2 id="projects-title">项目经验与复盘</h2>
+        </div>
+        <p>项目描述做了求职向包装，但保留了材料中的核心事实、工具链和可验证指标。</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="icon"><i class="fa-solid fa-video"></i></div>
+          <h3>OPPO 视频 App 核心性能优化</h3>
+          <p>负责短视频类核心场景性能问题定位与闭环，覆盖滑动、点击、播放、帧率稳定性、用户反馈和性能数据看护。</p>
+          <ul>
+            <li>使用 Systrace、Perfetto、Mtrace 分析主线程阻塞、IO 频繁、函数 running 耗时和帧率波动。</li>
+            <li>针对不同芯片厂商与机型编写自动化测试脚本，对比 FPS、时延、温度等指标。</li>
+            <li>建设核心性能指标数据库，并用 Cursor 搭建自动化大数据解析工具，提升周监控效率。</li>
+          </ul>
+          <div class="review-strip">
+            <div><strong>心得</strong><p>性能优化不是只盯单点函数，而是把用户操作、绘制链路和系统资源串起来。</p></div>
+            <div><strong>复盘</strong><p>先建立稳定指标口径，再做跨机型对照，能减少“感觉变好”的误判。</p></div>
+            <div><strong>成果</strong><p>用户反馈类问题闭环率达到 97%，沉淀可复用分析路径。</p></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="icon"><i class="fa-solid fa-fingerprint"></i></div>
+          <h3>第三方短视频 APK 高帧率掉帧定位</h3>
+          <p>在无源码条件下，通过 Trace 观察与 Frida Hook 逆向验证，定位高帧率模式下绘制异常与动态帧率策略缺陷。</p>
+          <ul>
+            <li>将掉帧时间点与主线程、RenderThread、关键函数 running 耗时进行关联分析。</li>
+            <li>独立使用 Frida 对第三方 APK 进行 Hook 调试，确认动态检测实时帧率与触发值不对齐问题。</li>
+            <li>输出落地方案，推动不同帧率下的用户体验一致性优化。</li>
+          </ul>
+          <div class="review-strip">
+            <div><strong>难点</strong><p>问题横跨第三方应用、系统帧率策略、绘制链路和用户体感。</p></div>
+            <div><strong>方法</strong><p>以 trace 为时间轴，用 Hook 验证应用内部策略分支。</p></div>
+            <div><strong>成长</strong><p>形成从应用逻辑到 Framework 调度的长链路分析意识。</p></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="icon"><i class="fa-solid fa-house-signal"></i></div>
+          <h3>Linux 家庭厨房烟雾报警器</h3>
+          <p>基于 Linux 的嵌入式监控项目，负责采集层传感器接口调试、共享内存通信模块与 CGI 数据处理接口开发。</p>
+          <ul>
+            <li>采集进程通过 System V 共享内存向 CGI 进程传递温湿度、烟雾等数据。</li>
+            <li>使用信号量解决读写冲突，并通过 Web 页面进行动态展示。</li>
+            <li>实现数据采集 1000 条/秒、共享内存读写延迟约 5ms、前端更新延迟低于 100ms。</li>
+          </ul>
+          <div class="review-strip">
+            <div><strong>心得</strong><p>IPC 设计要同时关注吞吐、同步和读写冲突。</p></div>
+            <div><strong>复盘</strong><p>数据链路每一跳都应有延迟指标，便于后续定位瓶颈。</p></div>
+            <div><strong>价值</strong><p>补足 Linux C 工程开发和底层通信实践。</p></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>短视频性能指标看护工具</h3>
+          <p>面向每周大数据监控与 APK 分析流程，搭建自动化解析工具，将重复性数据处理转成结构化结果。</p>
+          <ul>
+            <li>围绕 FPS、时延、温度等指标形成跨版本、跨机型对比视图。</li>
+            <li>将异常样本与对应场景、机型、芯片平台关联，提升定位优先级判断效率。</li>
+            <li>沉淀“场景-指标-工具-根因-方案”的分析框架。</li>
+          </ul>
+          <div class="review-strip">
+            <div><strong>心得</strong><p>好工具的价值是让异常更早露出，让工程师少做机械判断。</p></div>
+            <div><strong>复盘</strong><p>指标命名和样本口径需要先统一，否则趋势会失真。</p></div>
+            <div><strong>延展</strong><p>可继续扩展到启动、功耗、内存和异常率看护。</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="honors" aria-labelledby="honors-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-award"></i> Profile & Honors</span>
+          <h2 id="honors-title">个人荣誉与履历</h2>
+        </div>
+        <p>PDF 简历在当前环境未能稳定抽取文本，因此初版先展示已确认履历与成果。具体奖项可在后续从原简历补齐后替换。</p>
+      </div>
+
+      <div class="honor-grid">
+        <article class="honor-card">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h3>教育背景</h3>
+          <p>重庆科技大学毕业，技术方向聚焦 Android 系统开发与 Linux 底层能力。</p>
+        </article>
+        <article class="honor-card">
+          <i class="fa-solid fa-briefcase"></i>
+          <h3>当前经历</h3>
+          <p>OPPO 系统开发相关工作，负责视频 App 核心性能优化与用户反馈闭环。</p>
+        </article>
+        <article class="honor-card">
+          <i class="fa-solid fa-circle-check"></i>
+          <h3>关键成果</h3>
+          <p>推动三方应用与系统兼容问题闭环，用户反馈类问题闭环率达到 97%。</p>
+        </article>
+        <article class="honor-card">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <h3>奖项占位</h3>
+          <p>此处适合放校级奖学金、竞赛奖项、优秀员工、专利或技术分享等可核验荣誉。</p>
+        </article>
+      </div>
+
+      <div class="timeline" style="margin-top: 20px;">
+        <article class="timeline-item">
+          <div class="time">现在</div>
+          <div>
+            <h3>视频 App 核心性能与品质闭环</h3>
+            <p>使用 Systrace、Perfetto、Mtrace、Frida 分析滑动、点击、播放等高频场景问题，推动优化落地。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="time">近期规划</div>
+          <div>
+            <h3>Android Framework 与 Linux 系统能力深化</h3>
+            <ul>
+              <li>深入 AMS、WMS、Input、SurfaceFlinger、Choreographer、Binder、Handler、Looper。</li>
+              <li>补强 CFS、线程优先级、cpuset、uclamp、内存回收、IO 调度与系统调用。</li>
+              <li>拓展 PowerManager、WakeLock、Doze、DVFS、thermal 等功耗和热管理机制。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="time">长期方向</div>
+          <div>
+            <h3>系统品质看护平台</h3>
+            <p>围绕启动时延、点击响应、FPS、丢帧、温度、电流、内存、CPU、异常率建立自动化测试与回归看护能力。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 朱峰 · Android 系统开发工程师求职主页</span>
+      <span>Built with HTML5 · Inline CSS · Font Awesome · Google Fonts</span>
+    </div>
+  </footer>
+
+  <script>
+    const pageLinks = document.querySelectorAll("[data-page-link]");
+    const pages = document.querySelectorAll(".page");
+    const tabs = document.querySelectorAll(".nav-tab, .mobile-tab");
+
+    function activatePage(pageId, pushState = true) {
+      const target = document.getElementById(pageId) ? pageId : "home";
+
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === target);
+      });
+
+      tabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.pageLink === target);
+      });
+
+      if (pushState) {
+        history.pushState({ page: target }, "", `#${target}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    pageLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const pageId = link.dataset.pageLink;
+        if (!pageId) return;
+        event.preventDefault();
+        activatePage(pageId);
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      activatePage(location.hash.replace("#", "") || "home", false);
+    });
+
+    activatePage(location.hash.replace("#", "") || "home", false);
+  </script>
+</body>
+</html>
